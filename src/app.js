@@ -17,6 +17,8 @@ const dirigenteRoutes = require('./routes/dirigenteRoutes');
 app.use('/api/dirigentes', dirigenteRoutes);
 const authRoutes = require('./routes/authRoutes');
 app.use('/api/auth', authRoutes);
+const filtrosRoutes = require('./routes/filtrosRoutes');
+app.use('/api/filtros', filtrosRoutes);
 
 // Conexión a la base de datos
 AppDataSource.initialize()

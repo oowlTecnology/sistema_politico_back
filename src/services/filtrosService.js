@@ -1,0 +1,63 @@
+const { AppDataSource } = require('../config/data-source');
+const Provincia = require('../entities/Provincia');
+const Municipio = require('../entities/Municipio');
+const Circunscripcion = require('../entities/Circunscripcion');
+const Recinto = require('../entities/Recinto');
+const Colegio = require('../entities/Colegio');
+const CiudadSeccion = require('../entities/CiudadSeccion');
+const SectorParaje = require('../entities/SectorParaje');
+
+exports.getProvincias = async () => {
+  const repo = AppDataSource.getRepository('Provincia');
+  return await repo.find({ order: { Descripcion: 'ASC' } });
+};
+
+exports.getMunicipiosPorProvincia = async (provinciaId) => {
+  const repo = AppDataSource.getRepository('Municipio');
+  return await repo.find({ where: { IDProvincia: provinciaId }, order: { Descripcion: 'ASC' } });
+};
+
+exports.getCircunscripcionesPorProvincia = async (provinciaId) => {
+  const repo = AppDataSource.getRepository('Circunscripcion');
+  return await repo.find({ where: { IDProvincia: provinciaId }, order: { Descripcion: 'ASC' } });
+};
+
+exports.getRecintosPorCircunscripcion = async (circunscripcionId) => {
+  const repo = AppDataSource.getRepository('Recinto');
+  return await repo.find({ where: { IDCircunscripcion: circunscripcionId }, order: { Descripcion: 'ASC' } });
+};
+
+exports.getColegiosPorRecinto = async (recintoId) => {
+  const repo = AppDataSource.getRepository('Colegio');
+  return await repo.find({ where: { IDRecinto: recintoId }, order: { Descripcion: 'ASC' } });
+};
+
+exports.getCiudadSeccionPorMunicipio = async (municipioId) => {
+  const repo = AppDataSource.getRepository('CiudadSeccion');
+  return await repo.find({ where: { IDMunicipio: municipioId }, order: { Descripcion: 'ASC' } });
+};
+
+exports.getSectorParajePorCiudadSeccion = async (ciudadSeccionId) => {
+  const repo = AppDataSource.getRepository('SectorParaje');
+  return await repo.find({ where: { IDCiudadSeccion: ciudadSeccionId }, order: { Descripcion: 'ASC' } });
+};
+
+exports.getSexos = async () => {
+  const repo = AppDataSource.getRepository('Cedulados');
+  const result = await repo.createQueryBuilder('c')
+    .select('DISTINCT c.SEXO', 'sexo')
+    .where('c.SEXO IS NOT NULL')
+    .orderBy('c.SEXO', 'ASC')
+    .getRawMany();
+  return result.map(r => r.sexo);
+};
+
+exports.getOcupaciones = async () => {
+  const repo = AppDataSource.getRepository('Ocupacion');
+  return await repo.find({ order: { Descripcion: 'ASC' } });
+};
+
+exports.getAnios = async () => {
+  // Puedes ajustar los años según los campos de concurrencia electoral en Cedulados
+  return [2004, 2006, 2008, 2010, 2012, 2016];
+}; 
