@@ -1,0 +1,55 @@
+# Dependencias
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cobertura y reportes
+coverage/
+.nyc_output/
+
+# Compilados / builds
+/dist/
+/build/
+.tmp/
+.temp/
+.cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# Archivos de entorno (mantén env.example)
+.env
+.env.*
+!.env.example
+
+# Caches de herramientas
+.eslintcache
+
+# Config locales de TypeORM
+ormconfig.ts
+ormconfig.json
+ormconfig.yml
+ormconfig.yaml
+
+# Datos temporales / uploads
+uploads/
+storage/
+data/
+
+# Editores/IDE
+.vscode/
+.idea/
+*.iml
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Docker override local
+docker-compose.override.yml

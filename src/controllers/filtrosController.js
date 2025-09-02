@@ -1,3 +1,28 @@
+// Endpoint para obtener cedulados filtrados y paginados
+exports.getCeduladosFiltrados = async (req, res) => {
+  try {
+    // Recibe filtros y paginación por query params
+    const filtros = {
+      provincia: req.query.provincia,
+      municipio: req.query.municipio,
+      circunscripcion: req.query.circunscripcion,
+      distrito: req.query.distrito,
+      sector: req.query.sector,
+      paraje: req.query.paraje,
+      recinto: req.query.recinto,
+      colegio: req.query.colegio,
+      sexo: req.query.sexo,
+      ocupacion: req.query.ocupacion,
+      anios: req.query.anios
+    };
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const result = await filtrosService.getCeduladosFiltrados(filtros, page, limit);
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: 'Error al obtener cedulados filtrados', detalle: err.message });
+  }
+};
 const filtrosService = require('../services/filtrosService');
 
 exports.getProvincias = async (req, res) => {

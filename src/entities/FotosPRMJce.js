@@ -1,7 +1,7 @@
 const { EntitySchema } = require("typeorm");
 
 module.exports = new EntitySchema({
-  name: "FotosPRMJce",
+  name: "fotos",
   tableName: "FOTOS_PRM_jce",
   columns: {
     Cedula: {

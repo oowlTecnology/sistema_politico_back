@@ -12,5 +12,7 @@ router.get('/sectorparaje/:ciudadSeccionId', filtrosController.getSectorParajePo
 router.get('/sexos', filtrosController.getSexos);
 router.get('/ocupaciones', filtrosController.getOcupaciones);
 router.get('/anios', filtrosController.getAnios);
+// Ruta para obtener cedulados filtrados y paginados
+router.get('/cedulados-filtrados', filtrosController.getCeduladosFiltrados);
 
-module.exports = router; 
+module.exports = router;
